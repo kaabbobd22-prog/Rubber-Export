@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #121212;
+  --color-brand-accent: #D4AF37; /* Premium Gold */
+  --color-brand-gray: #27272A;
+}
+
+body {
+  @apply bg-[#fdfdfd] text-brand-dark antialiased;
+  font-family: 'Inter', sans-serif;
+}
