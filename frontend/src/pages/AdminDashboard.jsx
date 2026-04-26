@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import API from '../api';
+
 import { 
   Package, MessageSquare, LogOut, Plus, Trash2, 
   BarChart3, Users, CheckCircle, Clock, FileText, AlertCircle 
@@ -30,14 +32,14 @@ const AdminDashboard = () => {
 
   const fetchInquiries = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/inquiries');
+      const res = await API.get('/inquiries');
       setInquiries(res.data.data || []);
     } catch (err) { console.error("Inquiry fetch error"); }
   };
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/products');
+      const res = await API.get('/products');
       const data = res.data.data || res.data;
       if (Array.isArray(data)) setProducts(data);
     } catch (err) { console.error("Product fetch error"); }
@@ -46,7 +48,7 @@ const AdminDashboard = () => {
   const handleDeleteProduct = async (id) => {
     if (window.confirm("Are you sure you want to delete this product?")) {
       try {
-        const res = await axios.delete(`http://localhost:5000/api/products/${id}`);
+        const res = await API.delete(`/products/${id}`);
         if (res.data.success) {
           alert("Product Deleted!");
           fetchProducts();
@@ -73,7 +75,7 @@ const AdminDashboard = () => {
         images: [newProduct.image]
       };
       
-      const res = await axios.post('http://localhost:5000/api/products', productData);
+      const res = await API.post('/products', productData);
       if (res.data.success) {
         alert("Product Published Successfully!");
         setNewProduct({ name: '', category: '', priceRange: '', grade: '', moq: '', image: '', shortDescription: '', fullDescription: '' });

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import API from '../api';
+
 import axios from 'axios';
 import {
     ChevronLeft, Info, FileText, Send, Loader2,
@@ -16,7 +18,7 @@ const ProductDetail = () => {
     useEffect(() => {
         const fetchProduct = async () => {
             try {
-                const res = await axios.get(`http://localhost:5000/api/products/${slug}`);
+                const res = await API.get(`/products/${slug}`);
                 setProduct(res.data);
             } catch (err) {
                 console.error("Product not found");

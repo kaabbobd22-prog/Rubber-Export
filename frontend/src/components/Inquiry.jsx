@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Globe } from 'lucide-react';
 import axios from 'axios';
+import API from '../api';
 
 const Inquiry = () => {
   // Form State
@@ -27,7 +28,7 @@ const Inquiry = () => {
     setLoading(true);
     try {
       // Backend API call (Make sure your backend is running on port 5000)
-      const res = await axios.post('http://localhost:5000/api/inquiries', formData);
+      const res = await API.post('/inquiries', formData);
       
       if (res.data.success) {
         setSuccess(true);

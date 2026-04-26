@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import ProductCard from './ProductCard';
+import API from '../api';
 
 const FeaturedProducts = () => {
   const [products, setProducts] = useState([]);
@@ -9,8 +10,8 @@ const FeaturedProducts = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/products');
-        
+            const res = await API.get('/products');
+            
         // Ekhane amra check korbo backend kivabe data pathachhe
         if (res.data.data) {
           // Jodi wrapped thake: { success: true, data: [...] }
